@@ -1,4 +1,4 @@
-project: k8s-zero-to-hero
+project: k8s-from-zero-to-hero
 configVersion: 1
 ---
 image: build
@@ -8,14 +8,19 @@ git:
   to: /app
 shell:
   install:
-    - cd /app
-    - go mod download
+  - cd /app
+  - go mod download
   setup:
-    - cd /app
-    - go build -o /goapp cmd/main.go
+  - cd /app
+  - go build -o /goapp cmd/main.go
 ---
-image: /app
+image: app
 from: alpine:3.18
+git:
+- add: /templates
+  to: /templates
+- add: /static
+  to: /static
 import:
 - image: build
   add: /goapp
