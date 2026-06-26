@@ -3,3 +3,10 @@ configVersion: 1
 ---
 image: ubuntu-test
 dockerfile: Dockerfile.test
+git:
+- add: /
+  to: /
+shell:
+  install:
+    - apt update
+    - apt install -y curl
