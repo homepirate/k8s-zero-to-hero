@@ -12,7 +12,7 @@ shell:
     - go mod download
   setup:
     - cd /app
-    - go build -a /goapp cmd/main.go
+    - go build -o /goapp cmd/main.go
 ---
 image: /app
 from: alpine:3.18
