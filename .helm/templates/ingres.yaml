@@ -1,16 +1,16 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: web
+  name: {{ .Chart.Name }}-web
 spec:
   rules:
-  - host: web.test
+  - host: {{ .Values.app.domain }}
     http:
       paths:
       - pathType: Prefix
         path: "/" 
         backend:
           service:
-            name: web
+            name: {{ .Chart.Name }}-web
             port: 
-              number: 80
+              number: {{ .Values.app.servicePort }}
