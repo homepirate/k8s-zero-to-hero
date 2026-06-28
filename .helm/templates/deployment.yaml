@@ -17,13 +17,13 @@ spec:
       imagePullSecrets:
       - name: registrysecret
       containers:
-      - name: {{ .Chart.Name }}-web
+      - name: app
         image: {{ .Values.werf.image.app }}
         command: ["/goapp"]
         ports:
         - name: app
           containerPort: {{ .Values.app.containerPort }}
-      - name: {{ .Chart.Name }}-nginx
+      - name: nginx
         image: {{ .Values.werf.image.nginx }}
         ports:
         - name: http

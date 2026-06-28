@@ -6,6 +6,6 @@ spec:
   selector:
     app: {{ .Chart.Name }}-web
   ports:
-  - protocol: TCP
-    port: {{ .Values.app.servicePort }}
-    targetPort: {{ .Values.nginx.targetPort }}
+    - protocol: TCP
+      port: {{ .Values.app.servicePort }}
+      targetPort: {{ .Values.nginx.targetPort }}
