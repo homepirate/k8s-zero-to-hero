@@ -1,4 +1,4 @@
-project: k8s-from-zero-to-hero
+project: k8s-zero-to-hero
 configVersion: 1
 ---
 image: build
@@ -19,8 +19,6 @@ from: alpine:3.18
 git:
 - add: /templates
   to: /templates
-- add: /static
-  to: /static
 import:
 - image: build
   add: /goapp
@@ -33,4 +31,4 @@ git:
 - add: /static
   to: /var/www/static
 - add: /.werf/nginx.conf
-  to: /etc/ngix/nginx.conf
+  to: /etc/nginx/nginx.conf
